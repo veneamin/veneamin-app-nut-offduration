@@ -106,6 +106,8 @@ if bashio::config.equals 'mode' 'netserver' ;then
         done
         IFS="$OIFS"
 
+        echo "OFFDURATION -1" >> /etc/nut/upsmon.conf
+
         echo "MONITOR ${upsname}@localhost ${upspowervalue} upsmonmaster ${upsmonpwd} primary" \
             >> /etc/nut/upsmon.conf
 
