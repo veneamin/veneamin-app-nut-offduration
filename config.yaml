@@ -1,9 +1,9 @@
 ---
-name: Network UPS Tools
-version: dev
-slug: nut
-description: Manage battery backup (UPS) devices
-url: https://github.com/hassio-addons/app-nut
+name: Network UPS Tools (OFFDURATION patch)
+version: 0.18.2-offduration1
+slug: nut_offduration
+description: Network UPS Tools with OFFDURATION -1 monitor handling
+url: https://github.com/veneamin/veneamin-app-nut-offduration
 startup: system
 arch:
   - aarch64
