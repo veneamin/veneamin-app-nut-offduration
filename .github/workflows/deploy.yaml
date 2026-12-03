@@ -26,6 +26,8 @@ jobs:
 
   information:
     needs: ci
+    permissions:
+      contents: read
     name: ℹ️ Gather app information
     runs-on: ubuntu-latest
     outputs:
@@ -70,6 +72,9 @@ jobs:
   deploy:
     name: 👷 Build & Deploy ${{ matrix.architecture }}
     needs: information
+    permissions:
+      contents: read
+      packages: write
     runs-on: ${{ matrix.architecture == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     strategy:
       matrix:
@@ -137,12 +142,18 @@ jobs:
     needs:
       - information
       - deploy
+    permissions:
+      packages: write
     runs-on: ubuntu-latest
     steps:
       - name: 🏗 Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: 🏗 Login to GitHub Container Registry
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: 🚀 Create and push manifest
         env:
           REPO_OWNER: ${{ github.repository_owner }}
@@ -151,9 +162,11 @@ jobs:
           VERSION: ${{ needs.information.outputs.version }}
           ARCHITECTURES: ${{ needs.information.outputs.architectures }}
         run: |
-          echo "${ARCHITECTURES}" | jq -r '.[]' | while read -r arch; do
-            sources+=( "ghcr.io/${REPO_OWNER}/${SLUG}/${arch}:${VERSION}" )
-          done
+          sources=()
+          while IFS= read -r arch; do
+            sources+=("ghcr.io/${REPO_OWNER}/${SLUG}/${arch}:${VERSION}")
+          done < <(echo "${ARCHITECTURES}" | jq -r '.[]')
+
           docker buildx imagetools create \
             --tag "ghcr.io/${REPO_OWNER}/${SLUG}:${ENVIRONMENT}" \
             "${sources[@]}"
