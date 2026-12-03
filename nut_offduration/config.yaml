@@ -1,8 +1,8 @@
 ---
 name: Network UPS Tools (OFFDURATION patch)
-version: 0.18.2-offduration1
+version: 0.18.2-offduration2
 slug: nut_offduration
-description: Network UPS Tools with OFFDURATION -1 monitor handling
+description: Network UPS Tools for monitoring-only UPS devices
 url: https://github.com/veneamin/veneamin-app-nut-offduration
 startup: system
 arch:
@@ -30,6 +30,7 @@ options:
     - name: myups
       driver: usbhid-ups
       port: auto
+      powervalue: 0
       config: []
   mode: netserver
   shutdown_host: "false"

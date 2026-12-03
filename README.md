@@ -1,5 +1,12 @@
-# NUT OFFDURATION
+# NUT monitoring-only app
 
-Home Assistant app repository containing a Network UPS Tools build with `OFFDURATION -1` configured to avoid treating administrative OFF status as a sustained power-failure condition.
+Home Assistant app repository containing Network UPS Tools 2.8.5 with the
+`OFFDURATION -1` compatibility setting and a monitoring-only `upsmon` policy.
 
-This app is not yet validated on the physical UPS. Do not start it until its configuration is reviewed.
+The monitored UPS does not power the Home Assistant host. The generated
+configuration uses `powervalue: 0` and `MINSUPPLIES 0`: NUT continues to publish
+UPS status and LOWBATT notifications, but does not stop this app or initiate a
+host shutdown when the UPS reports a critical battery state.
+
+The app is built from the upstream Home Assistant Community Apps NUT app, with
+local changes documented in `nut_offduration/DOCS.md`.

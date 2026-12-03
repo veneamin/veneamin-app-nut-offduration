@@ -88,7 +88,8 @@ if bashio::config.equals 'mode' 'netserver' ;then
         if bashio::config.has_value "devices[${device}].powervalue"; then
             upspowervalue=$(bashio::config "devices[${device}].powervalue")
         else
-            upspowervalue="1"
+            # This custom app is for monitoring-only UPS devices.
+            upspowervalue="0"
         fi
 
         bashio::log.info "Configuring Device named ${upsname}..."

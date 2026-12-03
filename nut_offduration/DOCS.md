@@ -140,13 +140,17 @@ usually is `/dev/ttyS0`. Use `auto` to automatically detect the port.
 
 #### Sub-option: `powervalue`
 
-Optionally lets you set whether this particular UPS provides power to the
-device this app is running on. Useful if you have multiple UPS that you
-wish to monitor, but you don't want low battery on some of them to shut down
-this host. Acceptable values are `1` for "providing power to this host" or `0`
-for "monitor only". Defaults to `1`
+Sets how many power feeds this UPS provides to the device running this app.
+Use `1` only when this UPS actually powers the host. Use `0` for monitoring-only
+installations. This custom app defaults to `0` because the APC monitored here
+does not power the Home Assistant host.
 
-**Note**: _There must be a minimum of one attached device with powervalue `1`_
+The generated `upsmon.conf` also sets `MINSUPPLIES 0`. NUT documents this mode
+for monitoring-only systems: `OB+LB` still produces LOWBATT notifications, but
+the monitor does not initiate a forced shutdown because this UPS is not a
+required power source. Do not change `MINSUPPLIES` to `1` unless shutdown
+behavior is intentionally being configured and tested for a host powered by
+this UPS.
 
 #### Sub-option: `config`
 
