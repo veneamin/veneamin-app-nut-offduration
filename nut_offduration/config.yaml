@@ -1,6 +1,6 @@
 ---
 name: Network UPS Tools (OFFDURATION patch)
-version: 0.18.2-offduration2
+version: dev
 slug: nut_offduration
 description: Network UPS Tools for monitoring-only UPS devices
 url: https://github.com/veneamin/veneamin-app-nut-offduration
